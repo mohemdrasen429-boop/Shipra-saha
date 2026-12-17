@@ -1,0 +1,8 @@
+{
+  "name": "SHIPRA",
+  "description": "SHIPRA online storefront with guest prepaid checkout, owner-managed UPI & QR payments, Order ID tracking, and WhatsApp payment proof submission.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

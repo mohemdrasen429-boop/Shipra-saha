@@ -1,0 +1,463 @@
+{
+  "entities": {
+    "Catalog": {
+      "title": "Catalog",
+      "description": "Storefront product catalog/category created exclusively by the store owner.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 50,
+          "description": "Catalog display name"
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Optional catalog subtitle"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp"
+        }
+      },
+      "required": ["name", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "A physical item sold in the SHIPRA storefront, listed exclusively by the owner.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Product display title"
+        },
+        "category": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 50,
+          "description": "Catalog name"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 1000,
+          "description": "Product description and details"
+        },
+        "price": {
+          "type": "number",
+          "description": "Selling price in INR"
+        },
+        "originalPrice": {
+          "type": "number",
+          "description": "Optional compare-at price in INR"
+        },
+        "imageUrl": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 350000,
+          "description": "Product image path, HTTPS URL, or compressed data URL"
+        },
+        "stock": {
+          "type": "number",
+          "description": "Available inventory quantity"
+        },
+        "inStock": {
+          "type": "boolean",
+          "description": "Whether the product can be ordered"
+        },
+        "sizes": {
+          "type": "array",
+          "description": "Optional list of up to 10 sizes"
+        },
+        "colors": {
+          "type": "array",
+          "description": "Optional list of up to 10 colors"
+        },
+        "variants": {
+          "type": "array",
+          "description": "Optional legacy list of up to 10 variant labels"
+        },
+        "featured": {
+          "type": "boolean",
+          "description": "Featured flag for storefront showcase"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp"
+        }
+      },
+      "required": [
+        "title",
+        "category",
+        "description",
+        "price",
+        "imageUrl",
+        "stock",
+        "inStock",
+        "featured",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StorePaymentSettings": {
+      "title": "StorePaymentSettings",
+      "description": "Owner-controlled prepaid QR code, UPI ID, WhatsApp, email, and company address configuration.",
+      "type": "object",
+      "properties": {
+        "storeName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60,
+          "description": "Storefront display name"
+        },
+        "upiId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9.\\-_]+@[a-zA-Z0-9.\\-]+$",
+          "description": "Merchant UPI ID for prepaid payments"
+        },
+        "payeeName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Merchant payee name shown in UPI apps"
+        },
+        "whatsappNumber": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 20,
+          "pattern": "^[0-9+\\-\\s()]+$",
+          "description": "WhatsApp number (with country code) for payment screenshots and support"
+        },
+        "supportEmail": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Company customer support email"
+        },
+        "companyAddress": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Company physical business address"
+        },
+        "qrMode": {
+          "type": "string",
+          "enum": ["auto_upi", "custom_image"],
+          "description": "Whether to show auto-generated UPI QR or owner uploaded QR image"
+        },
+        "customQrImage": {
+          "type": "string",
+          "maxLength": 350000,
+          "description": "Owner uploaded QR image data URL or HTTPS URL"
+        },
+        "paymentNote": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Optional payment instructions displayed below QR"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp"
+        }
+      },
+      "required": [
+        "storeName",
+        "upiId",
+        "payeeName",
+        "whatsappNumber",
+        "qrMode",
+        "updatedAt"
+      ]
+    },
+    "SupportChat": {
+      "title": "SupportChat",
+      "description": "Live customer support conversation thread between a guest shopper and the SHIPRA owner.",
+      "type": "object",
+      "properties": {
+        "chatId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "lastMessage": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "unreadByOwner": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["chatId", "customerName", "lastMessage", "unreadByOwner", "updatedAt"]
+    },
+    "SupportMessage": {
+      "title": "SupportMessage",
+      "description": "Individual message inside a live customer support chat thread.",
+      "type": "object",
+      "properties": {
+        "sender": {
+          "type": "string",
+          "enum": ["customer", "owner"]
+        },
+        "senderName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["sender", "senderName", "text", "createdAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Guest prepaid customer order with shipping details and line items.",
+      "type": "object",
+      "properties": {
+        "orderId": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 40,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique Order ID shown to customer and sent on WhatsApp"
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Customer full name"
+        },
+        "customerPhone": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 20,
+          "pattern": "^[0-9+\\-\\s()]+$",
+          "description": "Customer contact number"
+        },
+        "shippingAddress": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 400,
+          "description": "Delivery street address"
+        },
+        "landmark": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Nearby landmark for delivery"
+        },
+        "city": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Delivery city"
+        },
+        "pinCode": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 15,
+          "description": "Postal / PIN code"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Optional delivery note"
+        },
+        "items": {
+          "type": "array",
+          "description": "Bounded list of ordered line items (1 to 30)"
+        },
+        "totalAmount": {
+          "type": "number",
+          "description": "Total prepaid order amount in INR"
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["prepaid_upi_qr"],
+          "description": "Strictly prepaid UPI/QR payment"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "awaiting_payment",
+            "payment_submitted",
+            "confirmed",
+            "shipped",
+            "delivered",
+            "cancelled"
+          ],
+          "description": "Current order fulfillment status"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp"
+        }
+      },
+      "required": [
+        "orderId",
+        "customerName",
+        "customerPhone",
+        "shippingAddress",
+        "city",
+        "pinCode",
+        "items",
+        "totalAmount",
+        "paymentMethod",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "OrderStatus": {
+      "title": "OrderStatus",
+      "description": "PII-free public order status lookup record paired atomically with each order.",
+      "type": "object",
+      "properties": {
+        "orderId": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 40,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique Order ID"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "awaiting_payment",
+            "payment_submitted",
+            "confirmed",
+            "shipped",
+            "delivered",
+            "cancelled"
+          ],
+          "description": "Public order status"
+        },
+        "totalAmount": {
+          "type": "number",
+          "description": "Total order amount in INR"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp"
+        }
+      },
+      "required": ["orderId", "status", "totalAmount", "updatedAt"]
+    },
+    "CustomerSignup": {
+      "title": "CustomerSignup",
+      "description": "Lightweight customer sign-up storing only name and mobile number.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "mobileNumber": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 20,
+          "pattern": "^[0-9+\\-\\s()]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["name", "mobileNumber", "createdAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Store owner / administrator role record.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        }
+      },
+      "required": ["email", "role"]
+    }
+  },
+  "firestore": {
+    "/catalogs/{catalogId}": {
+      "schema": { "$ref": "#/entities/Catalog" },
+      "description": "Owner-created product catalogs; publicly readable for browsing, writable ONLY by admin."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Publicly readable product listings with sizes and colors, created/edited/deleted ONLY by admin."
+    },
+    "/storeSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/StorePaymentSettings" },
+      "description": "Store payment & company contact settings (document 'payment'); editable ONLY by admin."
+    },
+    "/supportChats/{chatId}": {
+      "schema": { "$ref": "#/entities/SupportChat" },
+      "description": "Live support conversation threads; guests access only their own chatId, owner lists and replies to all."
+    },
+    "/supportChats/{chatId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/SupportMessage" },
+      "description": "Messages inside a support chat thread; owner sender role verified via isAdmin()."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Guest prepaid orders; anyone can create a valid prepaid order, only admin can read, list, update, or delete."
+    },
+    "/orderStatuses/{orderId}": {
+      "schema": { "$ref": "#/entities/OrderStatus" },
+      "description": "PII-free order status lookup by exact Order ID; created atomically with orders/{orderId}, updated only by admin."
+    },
+    "/customers/{customerId}": {
+      "schema": { "$ref": "#/entities/CustomerSignup" },
+      "description": "Customer quick sign-ups (name + mobile number); guests can create, only admin can read/list."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Authorized admin UID registry."
+    }
+  }
+}
