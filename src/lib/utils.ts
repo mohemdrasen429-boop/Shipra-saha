@@ -164,3 +164,17 @@ export async function compressImageFile(
     reader.readAsDataURL(file);
   });
 }
+
+export function normalizeApkDownloadUrl(rawUrl: string): string {
+  const trimmed = rawUrl.trim();
+  if (!trimmed) return '';
+  const fileMatch = trimmed.match(/^https:\/\/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+  if (fileMatch) {
+    return `https://drive.google.com/uc?export=download&id=${fileMatch[1]}`;
+  }
+  const idMatch = trimmed.match(/^https:\/\/drive\.google\.com\/open\?id=([a-zA-Z0-9_-]+)/);
+  if (idMatch) {
+    return `https://drive.google.com/uc?export=download&id=${idMatch[1]}`;
+  }
+  return trimmed;
+}

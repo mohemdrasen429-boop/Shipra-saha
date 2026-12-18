@@ -170,6 +170,12 @@
           "maxLength": 300,
           "description": "Optional payment instructions displayed below QR"
         },
+        "apkDownloadUrl": {
+          "type": "string",
+          "maxLength": 500,
+          "pattern": "^https://.+",
+          "description": "Optional HTTPS download link for the hosted Android APK file"
+        },
         "updatedAt": {
           "type": "string",
           "format": "date-time",

@@ -45,6 +45,7 @@ import {
   compressImageFile,
   formatINR,
   getStatusLabel,
+  normalizeApkDownloadUrl,
   sanitizeWhatsAppNumber,
 } from '../lib/utils';
 import {
@@ -108,6 +109,8 @@ export function AdminConsole({
   const [qrMode, setQrMode] = useState<QrDisplayMode>(settings.qrMode);
   const [customQrImage, setCustomQrImage] = useState(settings.customQrImage || '');
   const [paymentNote, setPaymentNote] = useState(settings.paymentNote || '');
+  const [apkDownloadUrl, setApkDownloadUrl] = useState(settings.apkDownloadUrl || '');
+  const [copiedAppLink, setCopiedAppLink] = useState(false);
   const [savingSettings, setSavingSettings] = useState(false);
   const [settingsFeedback, setSettingsFeedback] = useState<{
     type: 'success' | 'error';
@@ -171,6 +174,7 @@ export function AdminConsole({
     setQrMode(settings.qrMode);
     setCustomQrImage(settings.customQrImage || '');
     setPaymentNote(settings.paymentNote || '');
+    setApkDownloadUrl(settings.apkDownloadUrl || '');
   }, [settings]);
 
   // Render live cropped QR square whenever crop sliders or source image change
@@ -398,6 +402,7 @@ export function AdminConsole({
     const trimmedAddr = companyAddress.trim();
     const trimmedNote = paymentNote.trim();
     const trimmedQr = customQrImage.trim();
+    const trimmedApk = normalizeApkDownloadUrl(apkDownloadUrl);
 
     if (
       trimmedStore.length < VALIDATION_LIMITS.STORE_NAME_MIN ||
@@ -448,6 +453,17 @@ export function AdminConsole({
       });
       return;
     }
+    if (
+      trimmedApk &&
+      (!VALIDATION_LIMITS.HTTPS_URL_REGEX.test(trimmedApk) ||
+        trimmedApk.length > VALIDATION_LIMITS.APK_URL_MAX)
+    ) {
+      setSettingsFeedback({
+        type: 'error',
+        text: 'APK download link must be a valid https:// URL (under 500 characters).',
+      });
+      return;
+    }
 
     setSavingSettings(true);
     try {
@@ -468,6 +484,10 @@ export function AdminConsole({
       if (trimmedQr) payload.customQrImage = trimmedQr;
       if (trimmedNote) {
         payload.paymentNote = trimmedNote.slice(0, VALIDATION_LIMITS.PAYMENT_NOTE_MAX);
+      }
+      if (trimmedApk) {
+        payload.apkDownloadUrl = trimmedApk;
+        setApkDownloadUrl(trimmedApk);
       }
 
       await setDoc(doc(db, 'storeSettings', 'payment'), payload);
@@ -1550,6 +1570,75 @@ export function AdminConsole({
                 onChange={(e) => setPaymentNote(e.target.value)}
                 className="w-full px-3.5 py-2.5 text-sm border border-black/15 focus:outline-none focus:border-[#0F5132]"
               />
+            </div>
+
+            {/* Android APK & Shareable App Link Settings */}
+            <div className="p-4 bg-[#F7F7F5] border border-black/10 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <p className="text-xs font-semibold text-[#141413]">
+                    Android APK &amp; Shareable App Link
+                  </p>
+                  <p className="text-[11px] text-[#66645E]">
+                    Paste your hosted .apk link (from PWABuilder, Drive, or GitHub) or share the app download page link.
+                  </p>
+                </div>
+                <a
+                  href="https://www.pwabuilder.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-[11px] font-medium text-[#0F5132] hover:underline"
+                >
+                  <span>Build APK on PWABuilder</span>
+                  <ExternalLink className="w-3 h-3" />
+                </a>
+              </div>
+
+              <div className="space-y-1.5">
+                <label className="block text-[11px] font-medium text-[#141413]">
+                  Google Drive Share Link or Direct APK URL (Optional)
+                </label>
+                <input
+                  type="url"
+                  value={apkDownloadUrl}
+                  onChange={(e) => setApkDownloadUrl(e.target.value)}
+                  placeholder="https://drive.google.com/file/d/.../view?usp=sharing"
+                  className="w-full px-3.5 py-2 text-xs bg-white font-[var(--font-mono)] border border-black/15 focus:outline-none focus:border-[#0F5132]"
+                />
+                {apkDownloadUrl.trim() &&
+                  normalizeApkDownloadUrl(apkDownloadUrl) !== apkDownloadUrl.trim() && (
+                    <p className="text-[11px] text-[#0F5132] font-[var(--font-mono)] break-all">
+                      Direct link ready: {normalizeApkDownloadUrl(apkDownloadUrl)}
+                    </p>
+                  )}
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px]">
+                <span className="text-[#52504B] font-[var(--font-mono)] truncate max-w-[280px]">
+                  {normalizeApkDownloadUrl(apkDownloadUrl) ||
+                    (typeof window !== 'undefined'
+                      ? `${window.location.origin}/?app=download`
+                      : '/?app=download')}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const url =
+                      normalizeApkDownloadUrl(apkDownloadUrl) ||
+                      (typeof window !== 'undefined'
+                        ? `${window.location.origin}/?app=download`
+                        : '');
+                    if (!url) return;
+                    void navigator.clipboard.writeText(url).then(() => {
+                      setCopiedAppLink(true);
+                      window.setTimeout(() => setCopiedAppLink(false), 2000);
+                    });
+                  }}
+                  className="px-3 py-1.5 bg-white border border-black/15 hover:border-black/40 font-medium text-[#141413] cursor-pointer"
+                >
+                  {copiedAppLink ? 'Direct Link Copied!' : 'Copy Direct Link'}
+                </button>
+              </div>
             </div>
 
             <button

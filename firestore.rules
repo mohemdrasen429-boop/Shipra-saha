@@ -75,7 +75,7 @@ service cloud.firestore {
         && data.keys().hasOnly([
           'storeName', 'upiId', 'payeeName', 'whatsappNumber',
           'supportEmail', 'companyAddress',
-          'qrMode', 'customQrImage', 'paymentNote', 'updatedAt'
+          'qrMode', 'customQrImage', 'paymentNote', 'apkDownloadUrl', 'updatedAt'
         ])
         && data.storeName is string && data.storeName.size() >= 2 && data.storeName.size() <= 60
         && data.upiId is string && data.upiId.size() >= 3 && data.upiId.size() <= 100
@@ -88,6 +88,7 @@ service cloud.firestore {
         && data.qrMode in ['auto_upi', 'custom_image']
         && (!('customQrImage' in data) || (data.customQrImage is string && data.customQrImage.size() <= 350000))
         && (!('paymentNote' in data) || (data.paymentNote is string && data.paymentNote.size() <= 300))
+        && (!('apkDownloadUrl' in data) || (data.apkDownloadUrl is string && data.apkDownloadUrl.size() <= 500 && data.apkDownloadUrl.matches('^https://.+')))
         && data.updatedAt is timestamp;
     }
 

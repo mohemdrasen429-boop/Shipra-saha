@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { onAuthStateChanged, User } from 'firebase/auth';
 import { collection, doc, getDoc, getDocs, limit, query, serverTimestamp, setDoc, writeBatch } from 'firebase/firestore';
-import { ArrowRight, QrCode, Search, ShieldCheck } from 'lucide-react';
+import { ArrowRight, QrCode, Search, Share2, ShieldCheck } from 'lucide-react';
 import {
   auth,
   db,
@@ -33,6 +33,8 @@ import { TrackOrderView } from './components/TrackOrderView';
 import { AdminConsole } from './components/AdminConsole';
 import { SupportDrawer } from './components/SupportDrawer';
 import { CustomerSignUpView } from './components/CustomerSignUpView';
+import { OfflineIndicator, PWAInstallButton } from './components/PWAInstallButton';
+import { AppDownloadShareModal } from './components/AppDownloadShareModal';
 
 const CART_STORAGE_KEY = 'shipra_shopping_bag_v1';
 const ORDERS_STORAGE_KEY = 'shipra_guest_orders_v1';
@@ -67,6 +69,10 @@ export default function App() {
   const [cartOpen, setCartOpen] = useState(false);
   const [supportOpen, setSupportOpen] = useState(false);
   const [checkoutOpen, setCheckoutOpen] = useState(false);
+  const [appDownloadOpen, setAppDownloadOpen] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    return new URLSearchParams(window.location.search).get('app') === 'download';
+  });
 
   const [recentOrders, setRecentOrders] = useState<GuestOrderReceipt[]>(() => {
     try {
@@ -537,6 +543,17 @@ export default function App() {
                       Track Order
                     </button>
 
+                    <PWAInstallButton />
+
+                    <button
+                      type="button"
+                      onClick={() => setAppDownloadOpen(true)}
+                      className="inline-flex items-center gap-1.5 px-4 py-3 border border-black/20 text-xs sm:text-sm font-medium text-[#141413] hover:bg-[#F7F7F5] transition-colors whitespace-nowrap cursor-pointer"
+                    >
+                      <Share2 className="w-4 h-4 text-[#0F5132]" />
+                      <span>Download / Share App</span>
+                    </button>
+
                     {recentOrders.length > 0 && (
                       <button
                         type="button"
@@ -799,14 +816,24 @@ export default function App() {
             </button>
             <button
               type="button"
+              onClick={() => setAppDownloadOpen(true)}
+              className="hover:text-[#141413] cursor-pointer"
+            >
+              Download / Share App
+            </button>
+            <button
+              type="button"
               onClick={() => handleNavigate('admin')}
               className="hover:text-[#141413] cursor-pointer"
             >
               Seller Desk (Owner)
             </button>
+            <PWAInstallButton compact />
           </div>
         </div>
       </footer>
+
+      <OfflineIndicator />
 
       {/* Modals & Drawers */}
       <ProductDetailModal
@@ -850,6 +877,12 @@ export default function App() {
         settings={paymentSettings}
         defaultCustomerName={customerProfile?.name}
         onClose={() => setSupportOpen(false)}
+      />
+
+      <AppDownloadShareModal
+        open={appDownloadOpen}
+        settings={paymentSettings}
+        onClose={() => setAppDownloadOpen(false)}
       />
     </div>
   );

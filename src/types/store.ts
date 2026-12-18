@@ -53,6 +53,7 @@ export interface StorePaymentSettings {
   qrMode: QrDisplayMode;
   customQrImage?: string;
   paymentNote?: string;
+  apkDownloadUrl?: string;
   updatedAt?: unknown;
 }
 
@@ -145,6 +146,7 @@ export const VALIDATION_LIMITS = {
   SUPPORT_EMAIL_MAX: 120,
   COMPANY_ADDRESS_MAX: 300,
   PAYMENT_NOTE_MAX: 300,
+  APK_URL_MAX: 500,
   CHAT_NAME_MAX: 80,
   CHAT_MESSAGE_MAX: 1000,
   CUSTOMER_NAME_MIN: 2,
@@ -164,4 +166,5 @@ export const VALIDATION_LIMITS = {
   UPI_REGEX: /^[a-zA-Z0-9.\-_]+@[a-zA-Z0-9.\-]+$/,
   PHONE_REGEX: /^[0-9+\-\s()]+$/,
   ID_REGEX: /^[a-zA-Z0-9_\-]+$/,
+  HTTPS_URL_REGEX: /^https:\/\/.+/i,
 } as const;
