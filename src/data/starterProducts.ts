@@ -3,7 +3,7 @@ import { Catalog, Product, StorePaymentSettings } from '../types/store';
 export const HERO_IMAGE_PATH = '/src/assets/images/hero_artisan_store_1797536620736.jpg';
 
 export const DEFAULT_PAYMENT_SETTINGS: StorePaymentSettings = {
-  storeName: 'SHIPRA',
+  storeName: 'SIPRA',
   upiId: 'mahendra5233@ptyes',
   payeeName: 'Mahendra Sen',
   whatsappNumber: '917003285233',

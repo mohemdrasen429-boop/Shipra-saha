@@ -157,6 +157,7 @@ export default function App() {
       const snap = await getDoc(doc(db, 'storeSettings', 'payment'));
       if (snap.exists()) {
         const data = snap.data() as Partial<StorePaymentSettings>;
+        const isLegacyStoreName = !data.storeName || data.storeName.toUpperCase() === 'SHIPRA';
         const isLegacyUpi = !data.upiId || data.upiId === 'shipra.store@okaxis';
         const isLegacyPayee = !data.payeeName || data.payeeName === 'SHIPRA Store';
         const isLegacyWa =
@@ -164,6 +165,9 @@ export default function App() {
         setPaymentSettings({
           ...DEFAULT_PAYMENT_SETTINGS,
           ...data,
+          storeName: isLegacyStoreName
+            ? DEFAULT_PAYMENT_SETTINGS.storeName
+            : data.storeName!,
           upiId: isLegacyUpi ? DEFAULT_PAYMENT_SETTINGS.upiId : data.upiId!,
           payeeName: isLegacyPayee ? DEFAULT_PAYMENT_SETTINGS.payeeName : data.payeeName!,
           whatsappNumber: isLegacyWa
@@ -284,12 +288,17 @@ export default function App() {
         const data = snap.exists() ? (snap.data() as Partial<StorePaymentSettings>) : null;
         const needsInit =
           !data ||
+          !data.storeName ||
+          data.storeName.toUpperCase() === 'SHIPRA' ||
           data.upiId === 'shipra.store@okaxis' ||
           data.whatsappNumber === '919876543210';
 
         if (needsInit) {
           const nextPayload: Record<string, unknown> = {
-            storeName: data?.storeName || DEFAULT_PAYMENT_SETTINGS.storeName,
+            storeName:
+              !data?.storeName || data.storeName.toUpperCase() === 'SHIPRA'
+                ? DEFAULT_PAYMENT_SETTINGS.storeName
+                : data.storeName,
             upiId:
               !data?.upiId || data.upiId === 'shipra.store@okaxis'
                 ? DEFAULT_PAYMENT_SETTINGS.upiId
@@ -309,6 +318,9 @@ export default function App() {
             customQrImage:
               data?.customQrImage || DEFAULT_PAYMENT_SETTINGS.customQrImage,
             paymentNote: data?.paymentNote || DEFAULT_PAYMENT_SETTINGS.paymentNote,
+            ...(data?.apkDownloadUrl && /^https:\/\/.+/.test(data.apkDownloadUrl)
+              ? { apkDownloadUrl: data.apkDownloadUrl }
+              : {}),
             updatedAt: serverTimestamp(),
           };
           await setDoc(settingsRef, nextPayload);

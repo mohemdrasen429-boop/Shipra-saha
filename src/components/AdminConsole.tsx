@@ -541,7 +541,7 @@ export function AdminConsole({
     try {
       await setDoc(doc(db, 'supportChats', selectedChatId, 'messages', msgId), {
         sender: 'owner',
-        senderName: `${settings.storeName || 'SHIPRA'} Owner`,
+        senderName: `${settings.storeName || 'SIPRA'} Owner`,
         text,
         createdAt: serverTimestamp(),
       });
@@ -816,7 +816,7 @@ export function AdminConsole({
 
       setProductFeedback({
         type: 'success',
-        text: editingProductId ? 'Product updated.' : 'Product listed on SHIPRA.',
+        text: editingProductId ? 'Product updated.' : 'Product listed on SIPRA.',
       });
       resetProductForm();
       onProductsUpdated();
@@ -863,7 +863,7 @@ export function AdminConsole({
               <span>Owner-Only Access</span>
             </div>
             <h1 className="font-[var(--font-display)] text-3xl font-semibold text-[#141413]">
-              SHIPRA Seller Desk
+              SIPRA Seller Desk
             </h1>
             <p className="text-sm text-[#52504B] leading-relaxed">
               Sign in with the store owner Google account ({OWNER_EMAIL}) to add catalogs, list or
@@ -932,7 +932,7 @@ export function AdminConsole({
   const activeChatThread = chats.find((c) => c.chatId === selectedChatId) || null;
 
   const previewSettings: StorePaymentSettings = {
-    storeName: storeName || 'SHIPRA',
+    storeName: storeName || 'SIPRA',
     upiId: upiId || 'mahendra5233@ptyes',
     payeeName: payeeName || 'Mahendra Sen',
     whatsappNumber: whatsappNumber || '917003285233',
@@ -952,7 +952,7 @@ export function AdminConsole({
             Verified Owner · {user.email}
           </p>
           <h1 className="font-[var(--font-display)] text-3xl font-semibold text-[#141413]">
-            SHIPRA Seller Desk
+            SIPRA Seller Desk
           </h1>
         </div>
 
@@ -1477,7 +1477,7 @@ export function AdminConsole({
                   type="email"
                   value={supportEmail}
                   onChange={(e) => setSupportEmail(e.target.value)}
-                  placeholder="support@shipra.in"
+                  placeholder="support@sipra.in"
                   className="w-full px-3.5 py-2.5 text-sm border border-black/15 focus:outline-none focus:border-[#0F5132]"
                 />
               </div>
@@ -1663,7 +1663,7 @@ export function AdminConsole({
             <QrCodeDisplay
               settings={previewSettings}
               amount={2890}
-              orderId="SHIPRA-PREVIEW"
+              orderId="SIPRA-PREVIEW"
             />
 
             <div className="bg-[#F7F7F5] border border-black/10 px-4 py-2.5 text-center space-y-0.5">
@@ -1925,7 +1925,7 @@ export function AdminConsole({
                         )}
                         <a
                           href={`https://wa.me/${customerWa}?text=${encodeURIComponent(
-                            `Hello ${order.customerName}, regarding your SHIPRA order ${order.orderId}: `
+                            `Hello ${order.customerName}, regarding your SIPRA order ${order.orderId}: `
                           )}`}
                           target="_blank"
                           rel="noopener noreferrer"

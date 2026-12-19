@@ -30,7 +30,7 @@ export function AppDownloadShareModal({
 
   if (!open) return null;
 
-  const storeName = settings.storeName || 'SHIPRA';
+  const storeName = settings.storeName || 'SIPRA';
   const apkUrl = normalizeApkDownloadUrl(settings.apkDownloadUrl || '');
   const origin = typeof window !== 'undefined' ? window.location.origin : '';
   const appDownloadPageUrl = `${origin}/?app=download`;
@@ -161,15 +161,15 @@ export function AppDownloadShareModal({
               <Smartphone className="w-5 h-5 text-[#0F5132] shrink-0 mt-0.5" />
               <div className="space-y-1">
                 <h3 className="text-sm font-semibold text-[#141413]">
-                  {apkUrl ? 'Or Install Directly Without APK' : 'Install SHIPRA App on Your Phone'}
+                  {apkUrl ? 'Or Install Directly Without APK' : 'Install SIPRA App on Your Phone'}
                 </h3>
                 <p className="text-xs text-[#52504B] leading-relaxed">
                   {isInstalled
-                    ? 'SHIPRA is already installed as an app on this device.'
+                    ? 'SIPRA is already installed as an app on this device.'
                     : isIOS
                       ? 'On iPhone / iPad Safari: tap Share, then select "Add to Home Screen".'
                       : isInstallable
-                        ? 'Tap below to install SHIPRA directly onto your Android home screen with our SIPRA icon.'
+                        ? 'Tap below to install SIPRA directly onto your Android home screen with our SIPRA icon.'
                         : 'Open this link in Chrome on Android, tap the 3-dot menu (⋮), and choose "Install app" or "Add to Home screen".'}
                 </p>
               </div>

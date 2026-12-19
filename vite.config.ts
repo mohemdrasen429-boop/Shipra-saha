@@ -21,10 +21,10 @@ export default defineConfig(() => {
         ],
         manifest: {
           id: '/',
-          name: 'SHIPRA',
-          short_name: 'SHIPRA',
+          name: 'SIPRA',
+          short_name: 'SIPRA',
           description:
-            'SHIPRA online store with guest prepaid UPI & QR checkout and instant Order ID tracking.',
+            'SIPRA online store with guest prepaid UPI & QR checkout and instant Order ID tracking.',
           theme_color: '#0F5132',
           background_color: '#151515',
           display: 'standalone',

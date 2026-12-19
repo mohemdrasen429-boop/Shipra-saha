@@ -22,7 +22,7 @@ export function PWAInstallButton({ compact = false }: { compact?: boolean }) {
         }
       >
         <Download className="w-4 h-4" />
-        <span>Install SHIPRA App</span>
+        <span>Install SIPRA App</span>
       </button>
     );
   }
@@ -48,12 +48,12 @@ export function PWAInstallButton({ compact = false }: { compact?: boolean }) {
             className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
             role="dialog"
             aria-modal="true"
-            aria-label="Install SHIPRA App on iPhone or iPad"
+            aria-label="Install SIPRA App on iPhone or iPad"
           >
             <div className="w-full max-w-sm bg-white border border-black/15 p-6 space-y-4">
               <div className="flex items-center justify-between border-b border-black/10 pb-3">
                 <h3 className="text-base font-semibold text-[#141413]">
-                  Install SHIPRA on iPhone / iPad
+                  Install SIPRA on iPhone / iPad
                 </h3>
                 <button
                   type="button"
