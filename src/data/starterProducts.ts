@@ -1,6 +1,6 @@
 import { Catalog, Product, StorePaymentSettings } from '../types/store';
 
-export const HERO_IMAGE_PATH = '/src/assets/images/hero_artisan_store_1797536620736.jpg';
+export const HERO_IMAGE_PATH = '/src/assets/images/regenerated_image_1798104303029.png';
 
 export const DEFAULT_PAYMENT_SETTINGS: StorePaymentSettings = {
   storeName: 'SIPRA',
