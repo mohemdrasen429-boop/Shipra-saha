@@ -18,7 +18,7 @@ export function generateOrderId(): string {
   for (let i = 0; i < 5; i++) {
     suffix += chars.charAt(Math.floor(Math.random() * chars.length));
   }
-  return `BICHITRA-${yy}${mm}${dd}-${suffix}`;
+  return `SIPRA-${yy}${mm}${dd}-${suffix}`;
 }
 
 export function buildUpiUri(params: {
@@ -28,7 +28,7 @@ export function buildUpiUri(params: {
   orderId: string;
 }): string {
   const pa = encodeURIComponent(params.upiId.trim());
-  const pn = encodeURIComponent(params.payeeName.trim() || 'BICHITRA');
+  const pn = encodeURIComponent(params.payeeName.trim() || 'SIPRA');
   const am = params.amount.toFixed(2);
   const tn = encodeURIComponent(`Order ${params.orderId}`);
   return `upi://pay?pa=${pa}&pn=${pn}&am=${am}&cu=INR&tn=${tn}`;

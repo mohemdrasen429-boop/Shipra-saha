@@ -159,7 +159,7 @@ export default function App() {
         const data = snap.data() as Partial<StorePaymentSettings>;
         const isLegacyStoreName =
           !data.storeName ||
-          ['SHIPRA', 'SIPRA'].includes(data.storeName.toUpperCase());
+          ['SHIPRA', 'BICHITRA'].includes(data.storeName.toUpperCase());
         const isLegacyUpi = !data.upiId || data.upiId === 'shipra.store@okaxis';
         const isLegacyPayee = !data.payeeName || data.payeeName === 'SHIPRA Store';
         const isLegacyWa =
@@ -291,7 +291,7 @@ export default function App() {
         const needsInit =
           !data ||
           !data.storeName ||
-          ['SHIPRA', 'SIPRA'].includes(data.storeName.toUpperCase()) ||
+          ['SHIPRA', 'BICHITRA'].includes(data.storeName.toUpperCase()) ||
           data.upiId === 'shipra.store@okaxis' ||
           data.whatsappNumber === '919876543210';
 
@@ -299,7 +299,7 @@ export default function App() {
           const nextPayload: Record<string, unknown> = {
             storeName:
               !data?.storeName ||
-              ['SHIPRA', 'SIPRA'].includes(data.storeName.toUpperCase())
+              ['SHIPRA', 'BICHITRA'].includes(data.storeName.toUpperCase())
                 ? DEFAULT_PAYMENT_SETTINGS.storeName
                 : data.storeName,
             upiId:

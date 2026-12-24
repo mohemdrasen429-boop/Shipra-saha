@@ -54,7 +54,7 @@ export function CartDrawer({
               <ShoppingBag className="w-10 h-10 mx-auto text-[#8C8982]" />
               <p className="text-sm font-medium text-[#141413]">Your bag is empty</p>
               <p className="text-xs text-[#66645E]">
-                Select any item from the BICHITRA collection to place a prepaid guest order.
+                Select any item from the SIPRA collection to place a prepaid guest order.
               </p>
             </div>
           ) : (

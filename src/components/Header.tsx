@@ -46,7 +46,7 @@ export function Header({
           onClick={() => handleLinkClick('store')}
           className="font-[var(--font-display)] text-2xl font-semibold tracking-tight text-[#141413] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#0F5132]"
         >
-          {storeName || 'BICHITRA'}
+          {storeName || 'SIPRA'}
         </button>
 
         {/* Zone 2: 5 concise single-line text nav links */}

@@ -26,7 +26,7 @@ export class ErrorBoundary extends React.Component<
       return (
         <div className="min-h-screen bg-[#F7F7F5] text-[#141413] flex items-center justify-center p-6">
           <div className="max-w-lg w-full bg-white border border-black/10 p-8 space-y-4">
-            <p className="text-xs uppercase tracking-widest text-[#66645E]">BICHITRA Notice</p>
+            <p className="text-xs uppercase tracking-widest text-[#66645E]">SIPRA Notice</p>
             <h1 className="font-[var(--font-display)] text-2xl font-semibold">
               Something interrupted your session
             </h1>
