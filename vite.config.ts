@@ -21,10 +21,10 @@ export default defineConfig(() => {
         ],
         manifest: {
           id: '/',
-          name: 'SIPRA',
-          short_name: 'SIPRA',
+          name: 'BICHITRA',
+          short_name: 'BICHITRA',
           description:
-            'SIPRA online store with guest prepaid UPI & QR checkout and instant Order ID tracking.',
+            'BICHITRA online store with guest prepaid UPI & QR checkout and instant Order ID tracking.',
           theme_color: '#0F5132',
           background_color: '#151515',
           display: 'standalone',

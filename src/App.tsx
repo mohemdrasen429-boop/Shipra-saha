@@ -157,7 +157,9 @@ export default function App() {
       const snap = await getDoc(doc(db, 'storeSettings', 'payment'));
       if (snap.exists()) {
         const data = snap.data() as Partial<StorePaymentSettings>;
-        const isLegacyStoreName = !data.storeName || data.storeName.toUpperCase() === 'SHIPRA';
+        const isLegacyStoreName =
+          !data.storeName ||
+          ['SHIPRA', 'SIPRA'].includes(data.storeName.toUpperCase());
         const isLegacyUpi = !data.upiId || data.upiId === 'shipra.store@okaxis';
         const isLegacyPayee = !data.payeeName || data.payeeName === 'SHIPRA Store';
         const isLegacyWa =
@@ -289,14 +291,15 @@ export default function App() {
         const needsInit =
           !data ||
           !data.storeName ||
-          data.storeName.toUpperCase() === 'SHIPRA' ||
+          ['SHIPRA', 'SIPRA'].includes(data.storeName.toUpperCase()) ||
           data.upiId === 'shipra.store@okaxis' ||
           data.whatsappNumber === '919876543210';
 
         if (needsInit) {
           const nextPayload: Record<string, unknown> = {
             storeName:
-              !data?.storeName || data.storeName.toUpperCase() === 'SHIPRA'
+              !data?.storeName ||
+              ['SHIPRA', 'SIPRA'].includes(data.storeName.toUpperCase())
                 ? DEFAULT_PAYMENT_SETTINGS.storeName
                 : data.storeName,
             upiId:
@@ -849,7 +852,7 @@ export default function App() {
 
       {/* Modals & Drawers */}
       <ProductDetailModal
-        key={selectedProduct?.id ?? 'none'}
+        key={`product-${selectedProduct?.id ?? 'none'}`}
         product={selectedProduct}
         onClose={() => setSelectedProduct(null)}
         onAddToBag={handleAddToBag}
@@ -877,7 +880,7 @@ export default function App() {
       />
 
       <PaymentOrderConfirmationModal
-        key={activeReceipt?.orderId ?? 'none'}
+        key={`receipt-${activeReceipt?.orderId ?? 'none'}`}
         receipt={activeReceipt}
         settings={paymentSettings}
         onClose={() => setActiveReceipt(null)}

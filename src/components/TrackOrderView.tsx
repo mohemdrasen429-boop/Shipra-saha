@@ -83,7 +83,7 @@ export function TrackOrderView({
               type="text"
               value={lookupId}
               onChange={(e) => setLookupId(e.target.value)}
-              placeholder="e.g. SIPRA-261217-AB12C"
+              placeholder="e.g. BICHITRA-261217-AB12C"
               className="w-full pl-10 pr-4 py-2.5 text-sm font-[var(--font-mono)] border border-black/15 focus:outline-none focus:border-[#0F5132]"
             />
           </div>
